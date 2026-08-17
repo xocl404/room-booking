@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-create-rooms-table.yaml
+  - include:
+      file: db/changelog/002-create-bookings-table.yaml
+  - include:
+      file: db/changelog/003-bookings-no-overlap-constraint.yaml
+  - include:
+      file: db/changelog/004-seed-rooms.yaml

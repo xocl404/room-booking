@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Напоминание о брони</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #222;">
+    <h2>Скоро начало брони</h2>
+    <p>Помещение: <strong th:text="${roomName}">Переговорная</strong></p>
+    <p>Начало через час: <strong th:text="${startTime}">—</strong></p>
+</body>
+</html>

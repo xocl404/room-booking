@@ -1,0 +1,95 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-seed-rooms
+      author: room-booking
+      changes:
+        - insert:
+            tableName: rooms
+            columns:
+              - column:
+                  name: id
+                  valueComputed: gen_random_uuid()
+              - column:
+                  name: name
+                  value: Переговорная "Ока"
+              - column:
+                  name: capacity
+                  valueNumeric: 4
+              - column:
+                  name: active
+                  valueBoolean: true
+        - insert:
+            tableName: rooms
+            columns:
+              - column:
+                  name: id
+                  valueComputed: gen_random_uuid()
+              - column:
+                  name: name
+                  value: Переговорная "Волга"
+              - column:
+                  name: capacity
+                  valueNumeric: 6
+              - column:
+                  name: active
+                  valueBoolean: true
+        - insert:
+            tableName: rooms
+            columns:
+              - column:
+                  name: id
+                  valueComputed: gen_random_uuid()
+              - column:
+                  name: name
+                  value: Переговорная "Нева"
+              - column:
+                  name: capacity
+                  valueNumeric: 8
+              - column:
+                  name: active
+                  valueBoolean: true
+        - insert:
+            tableName: rooms
+            columns:
+              - column:
+                  name: id
+                  valueComputed: gen_random_uuid()
+              - column:
+                  name: name
+                  value: Переговорная "Лена"
+              - column:
+                  name: capacity
+                  valueNumeric: 2
+              - column:
+                  name: active
+                  valueBoolean: true
+        - insert:
+            tableName: rooms
+            columns:
+              - column:
+                  name: id
+                  valueComputed: gen_random_uuid()
+              - column:
+                  name: name
+                  value: Конференц-зал "Байкал"
+              - column:
+                  name: capacity
+                  valueNumeric: 20
+              - column:
+                  name: active
+                  valueBoolean: true
+        - insert:
+            tableName: rooms
+            columns:
+              - column:
+                  name: id
+                  valueComputed: gen_random_uuid()
+              - column:
+                  name: name
+                  value: Переговорная "Ангара"
+              - column:
+                  name: capacity
+                  valueNumeric: 4
+              - column:
+                  name: active
+                  valueBoolean: true

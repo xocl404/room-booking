@@ -1,0 +1,68 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URI:http://auth-service:8081}
+          predicates:
+            - Path=/auth/**
+        - id: booking-service
+          uri: ${BOOKING_SERVICE_URI:http://booking-service:8082}
+          predicates:
+            - Path=/api/rooms/**,/api/availability,/api/bookings/**
+        - id: notification-service
+          uri: ${NOTIFICATION_SERVICE_URI:http://notification-service:8083}
+          predicates:
+            - Path=/api/notifications/**
+        - id: auth-service-docs
+          uri: ${AUTH_SERVICE_URI:http://auth-service:8081}
+          predicates:
+            - Path=/docs/auth-service/**
+          filters:
+            - StripPrefix=2
+        - id: booking-service-docs
+          uri: ${BOOKING_SERVICE_URI:http://booking-service:8082}
+          predicates:
+            - Path=/docs/booking-service/**
+          filters:
+            - StripPrefix=2
+        - id: notification-service-docs
+          uri: ${NOTIFICATION_SERVICE_URI:http://notification-service:8083}
+          predicates:
+            - Path=/docs/notification-service/**
+          filters:
+            - StripPrefix=2
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${JWT_PUBLIC_KEY_PATH:file:/keys/public.pem}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: auth-service
+        url: /docs/auth-service/v3/api-docs
+      - name: booking-service
+        url: /docs/booking-service/v3/api-docs
+      - name: notification-service
+        url: /docs/notification-service/v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    com.roombooking: INFO

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Бронь подтверждена</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #222;">
+    <h2>Бронь подтверждена</h2>
+    <p>Помещение: <strong th:text="${roomName}">Переговорная</strong></p>
+    <p>Начало: <strong th:text="${startTime}">—</strong></p>
+    <p>Окончание: <strong th:text="${endTime}">—</strong></p>
+    <p th:if="${description != null and !description.isBlank()}">
+        Комментарий: <span th:text="${description}"></span>
+    </p>
+    <p>Если планы изменятся, бронь можно отменить не позднее чем за 15 минут до начала.</p>
+</body>
+</html>

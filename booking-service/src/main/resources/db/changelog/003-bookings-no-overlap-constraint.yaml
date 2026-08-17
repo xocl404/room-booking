@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-bookings-no-overlap-constraint
+      author: room-booking
+      changes:
+        - sql:
+            sql: CREATE EXTENSION IF NOT EXISTS btree_gist
+        - sql:
+            sql: >
+              ALTER TABLE bookings ADD CONSTRAINT bookings_no_overlap
+              EXCLUDE USING gist (
+                  room_id WITH =,
+                  tstzrange(start_time, end_time, '[)') WITH &&
+              ) WHERE (status = 'ACTIVE')
+      rollback:
+        - sql:
+            sql: ALTER TABLE bookings DROP CONSTRAINT bookings_no_overlap

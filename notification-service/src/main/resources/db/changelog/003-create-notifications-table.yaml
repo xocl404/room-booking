@@ -1,0 +1,57 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-notifications-table
+      author: room-booking
+      changes:
+        - createTable:
+            tableName: notifications
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: recipient_email
+                  type: varchar(255)
+              - column:
+                  name: type
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: occurred_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+              - column:
+                  name: attempts
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: failure_reason
+                  type: text
+        - sql:
+            sql: >
+              ALTER TABLE notifications ADD CONSTRAINT ck_notifications_type
+              CHECK (type IN ('WELCOME', 'BOOKING_CONFIRMATION', 'BOOKING_CANCELLATION', 'BOOKING_REMINDER'))
+        - sql:
+            sql: ALTER TABLE notifications ADD CONSTRAINT ck_notifications_status CHECK (status IN ('SENT', 'FAILED'))
+        - createIndex:
+            indexName: idx_notifications_status
+            tableName: notifications
+            columns:
+              - column:
+                  name: status

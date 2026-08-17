@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-seed-admin-user
+      author: room-booking
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  valueComputed: gen_random_uuid()
+              - column:
+                  name: email
+                  value: admin@roombooking.local
+              - column:
+                  name: password_hash
+                  value: $2a$10$JIFTlpe4dNmKKKw8xY7cu.BKpyPknbN89f6Soi1pw4zg8axyA2k/i
+              - column:
+                  name: name
+                  value: Administrator
+        - sql:
+            sql: >
+              INSERT INTO user_roles (user_id, role)
+              SELECT id, 'ADMIN' FROM users WHERE email = 'admin@roombooking.local'

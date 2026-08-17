@@ -1,0 +1,62 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: booking-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+booking:
+  slot-granularity-minutes: 30
+  min-duration-minutes: 30
+  max-duration-hours: 4
+  max-advance-days: 30
+  max-active-bookings-per-user: 3
+  cancellation-cutoff-minutes: 15
+  max-availability-period-days: 7
+  working-hours:
+    start: "08:00"
+    end: "22:00"
+  timezone: Europe/Moscow
+  kafka:
+    booking-events-topic: booking-events
+  reminder:
+    window-minutes: 60
+    scan-interval-ms: 60000
+
+logging:
+  level:
+    com.roombooking: INFO
